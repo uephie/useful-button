@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Do Not Press</title>
+
+<style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+button{
+font-size:32px;
+padding:30px;
+position:absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="spawn(this)">DO NOT PRESS</button>
+
+<script>
+
+function spawn(btn){
+
+for(let i=0;i<3;i++){
+
+let b=document.createElement("button")
+b.innerText="stop pressing"
+
+b.style.left=Math.random()*window.innerWidth+"px"
+b.style.top=Math.random()*window.innerHeight+"px"
+
+b.onclick=function(){spawn(b)}
+
+document.body.appendChild(b)
+
+}
+
+btn.remove()
+
+}
+
+document.addEventListener("mousemove",e=>{
+
+document.querySelectorAll("button").forEach(b=>{
+
+let rect=b.getBoundingClientRect()
+
+let dx=rect.x-e.clientX
+let dy=rect.y-e.clientY
+
+if(Math.sqrt(dx*dx+dy*dy)<120){
+
+b.style.left=(rect.x+dx/2)+"px"
+b.style.top=(rect.y+dy/2)+"px"
+
+}
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
